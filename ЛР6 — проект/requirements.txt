@@ -1,0 +1,6 @@
+fastapi==0.162.5
+strawberry-graphql[fastapi]==0.284.0
+graphql-core==3.2.6
+SQLAlchemy==2.0.44
+asyncpg==0.30.0
+uvicorn[standard]==0.38.0

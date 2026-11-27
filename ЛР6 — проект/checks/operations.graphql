@@ -1,0 +1,62 @@
+query OrderDetails {
+  order(id: "1") {
+    id status total createdAt
+    customerName deliveryAddress cancelReason
+    restaurant {
+      id name address
+      dishes { id name price }
+    }
+    items {
+      quantity price amount
+      dish { id name price }
+    }
+  }
+}
+
+query Accepted {
+  orders(status: ACCEPTED) { id status }
+}
+
+mutation Create {
+  createOrder(input: {
+    restaurantId: "1", customerName: "Анна",
+    deliveryAddress: "ул. Лесная, 12",
+    items: [{dishId: "1", quantity: 2}]
+  }) { id status total }
+}
+
+subscription Watch($id: ID!) {
+  orderStatusChanged(orderId: $id) { id status }
+}
+
+mutation Accept($id: ID!) {
+  acceptOrder(id: $id) { id status }
+}
+
+mutation Ready($id: ID!) {
+  markOrderReady(id: $id) { id status }
+}
+
+mutation Deliver($id: ID!) {
+  markOrderDelivered(id: $id) { id status }
+}
+
+mutation WrongRestaurant {
+  createOrder(input: {
+    restaurantId: "1", customerName: "Анна",
+    deliveryAddress: "ул. Лесная, 12",
+    items: [{dishId: "11", quantity: 1}]
+  }) { id status }
+}
+
+mutation BadTransition {
+  acceptOrder(id: "5") { id status }
+}
+
+query CheckCancelled {
+  order(id: "5") { id status cancelReason }
+}
+
+mutation Missing {
+  acceptOrder(id: "999999") { id status }
+}

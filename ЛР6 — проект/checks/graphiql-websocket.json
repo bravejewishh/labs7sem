@@ -1,0 +1,57 @@
+[
+  {
+    "type": "connection_ack"
+  },
+  {
+    "id": "6739ce7b-fb32-4e5a-9ea3-d04108000ee8",
+    "type": "next",
+    "payload": {
+      "data": {
+        "orderStatusChanged": {
+          "id": "103",
+          "status": "CREATED"
+        }
+      }
+    }
+  },
+  {
+    "id": "6739ce7b-fb32-4e5a-9ea3-d04108000ee8",
+    "type": "next",
+    "payload": {
+      "data": {
+        "orderStatusChanged": {
+          "id": "103",
+          "status": "ACCEPTED"
+        }
+      }
+    }
+  },
+  {
+    "id": "6739ce7b-fb32-4e5a-9ea3-d04108000ee8",
+    "type": "next",
+    "payload": {
+      "data": {
+        "orderStatusChanged": {
+          "id": "103",
+          "status": "READY"
+        }
+      }
+    }
+  },
+  {
+    "id": "6739ce7b-fb32-4e5a-9ea3-d04108000ee8",
+    "type": "next",
+    "payload": {
+      "data": {
+        "orderStatusChanged": {
+          "id": "103",
+          "status": "DELIVERED"
+        }
+      }
+    }
+  },
+  {
+    "id": "6739ce7b-fb32-4e5a-9ea3-d04108000ee8",
+    "type": "complete"
+  }
+]
