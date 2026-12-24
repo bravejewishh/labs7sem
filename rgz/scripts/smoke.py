@@ -16,6 +16,8 @@ else:
 api = url + "/api/v1/applications"
 response = httpx.post(api, json={"applicant_name": "Иван Иванов"})
 response.raise_for_status()
+if response.status_code != 201:
+    raise SystemExit("Ожидался код 201 при создании заявления")
 app_id = response.json()["id"]
 response = httpx.post(
     f"{api}/{app_id}/actions/register",
