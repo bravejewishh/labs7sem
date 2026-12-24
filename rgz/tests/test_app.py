@@ -41,4 +41,4 @@ def test_reject_invalid_action(client, created_application):
     assert response.json()["error"] == "conflict"
 
 def test_initial_status(created_application):
-    assert created_application["status"] == "registered"
+    assert created_application["status"] == "new"
