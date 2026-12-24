@@ -1,6 +1,5 @@
 from datetime import datetime
 
-from app.errors import ValidationError
 from app.models import History
 from app.states import get_state
 
@@ -9,14 +8,9 @@ def execute_action(db, entity, action, role, actor, comment):
     state = get_state(entity.status)
     from_status = entity.status
 
-    if action == "finalize_review" and state.code == "under_review":
-        if not (entity.grade_checked and entity.achievements_checked):
-            raise ValidationError("Не все параллельные ветви завершены")
-        if entity.total_score is None:
-            raise ValidationError("Итоговый балл не заполнен")
-        to_status = "approved" if entity.total_score >= entity.threshold else "rejected"
-    else:
-        to_status = state.perform(entity, action, role)
+    to_status = state.perform(entity, action, role)
+    if action == "finalize_review" and entity.total_score < entity.threshold:
+        to_status = "rejected"
 
     entity.status = to_status
     entity.updated_at = datetime.utcnow()
