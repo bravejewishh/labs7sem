@@ -79,8 +79,7 @@ class UnderReviewState(State):
             roles={"system"}, to_status="approved",
             condition=lambda e: e.grade_checked is True
             and e.achievements_checked is True
-            and e.total_score is not None
-            and e.total_score >= e.threshold,
+            and e.total_score is not None,
         ),
     }
 
