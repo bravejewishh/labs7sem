@@ -39,3 +39,6 @@ def test_reject_invalid_action(client, created_application):
     )
     assert response.status_code == 409
     assert response.json()["error"] == "conflict"
+
+def test_initial_status(created_application):
+    assert created_application["status"] == "new"
